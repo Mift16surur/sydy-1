@@ -1,0 +1,109 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model SiteSetting {
+  id                   String   @id @default("default")
+  brandName            String   @default("SYDY")
+  brandTagline         String   @default("SOLUTIONS")
+  heroBadge            String   @default("JASA PEMBUATAN WEBSITE & APLIKASI")
+  heroTitlePrefix      String   @default("Solusi Digital Profesional untuk")
+  heroTitleHighlight   String   @default("Pertumbuhan Bisnis")
+  heroTitleSuffix      String   @default("Anda")
+  heroSubtitle         String   @default("SYDY membantu UMKM, klinik, apotek, sekolah, dan perusahaan membangun website serta aplikasi yang modern, cepat, dan mudah dikelola.")
+  statsProjects        String   @default("50+")
+  statsProjectsLabel   String   @default("Proyek Selesai")
+  statsExperience      String   @default("3+")
+  statsExperienceLabel String   @default("Tahun Pengalaman")
+  statsSatisfaction    String   @default("100%")
+  statsSatisfactionLabel String @default("Kepuasan Klien")
+  aboutEyebrow         String   @default("TENTANG KAMI")
+  aboutTitle           String   @default("Partner Teknologi Terpercaya untuk Bisnis Anda")
+  aboutParagraph1      String
+  aboutParagraph2      String
+  promoBadge           String   @default("PROMO TERBATAS")
+  promoTitle           String   @default("Paket Website Landing Page")
+  promoDescription     String   @default("Website landing page responsif dengan desain modern, SEO friendly, dan gratis domain .my.id.")
+  promoPrice           Int      @default(700000)
+  promoPriceLabel      String   @default("Mulai dari")
+  promoCtaText         String   @default("Ambil Promo")
+  promoActive          Boolean  @default(true)
+  contactEmail         String   @default("hello@sydy.id")
+  contactWhatsapp1     String   @default("+62 895-3839-48902")
+  contactWhatsapp2     String   @default("+62 899-0344-543")
+  contactAddress       String   @default("Jl. Rumah Sakit No. 1, Karangendep, Kedunggede, Banyumas, Jawa Tengah, Indonesia")
+  contactMapEmbedUrl   String
+  footerDescription    String   @default("Perusahaan pengembangan web profesional yang membantu bisnis tumbuh melalui website dan aplikasi yang modern, cepat, dan andal.")
+  footerLocation       String   @default("Banyumas, Jawa Tengah, Indonesia")
+  updatedAt            DateTime @updatedAt
+}
+
+model PricingPackage {
+  id           String   @id @default(cuid())
+  name         String
+  slug         String   @unique
+  description  String
+  price        Int
+  pricePrefix  String?
+  renewalPrice Int?
+  renewalText  String?
+  isPopular    Boolean  @default(false)
+  badgeText    String?
+  ctaText      String   @default("Pilih Paket")
+  features     Json     @default("[]")
+  sortOrder    Int      @default(0)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model PortfolioProject {
+  id               String   @id @default(cuid())
+  slug             String   @unique
+  title            String
+  category         String
+  shortDescription String
+  fullDescription  String
+  clientName       String?
+  demoUrl          String?
+  demoLabel        String?
+  iconName         String   @default("globe")
+  accentColor      String   @default("blue")
+  isFeatured       Boolean  @default(false)
+  techStack        Json     @default("[]")
+  highlights       Json     @default("[]")
+  imageUrl         String?
+  sortOrder        Int      @default(0)
+  isPublished      Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model Inquiry {
+  id          String   @id @default(cuid())
+  name        String
+  email       String
+  phone       String
+  company     String?
+  packageName String?
+  message     String
+  status      String   @default("NEW") // NEW | CONTACTED | IN_PROGRESS | CLOSED
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

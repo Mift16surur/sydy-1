@@ -1,0 +1,37 @@
+import { z } from "zod";
+
+export const updateSettingSchema = z.object({
+  brandName: z.string().min(1).optional(),
+  brandTagline: z.string().optional(),
+  heroBadge: z.string().optional(),
+  heroTitlePrefix: z.string().optional(),
+  heroTitleHighlight: z.string().optional(),
+  heroTitleSuffix: z.string().optional(),
+  heroSubtitle: z.string().optional(),
+  statsProjects: z.string().optional(),
+  statsProjectsLabel: z.string().optional(),
+  statsExperience: z.string().optional(),
+  statsExperienceLabel: z.string().optional(),
+  statsSatisfaction: z.string().optional(),
+  statsSatisfactionLabel: z.string().optional(),
+  aboutEyebrow: z.string().optional(),
+  aboutTitle: z.string().optional(),
+  aboutParagraph1: z.string().optional(),
+  aboutParagraph2: z.string().optional(),
+  promoBadge: z.string().optional(),
+  promoTitle: z.string().optional(),
+  promoDescription: z.string().optional(),
+  promoPrice: z.coerce.number().int().nonnegative().optional(),
+  promoPriceLabel: z.string().optional(),
+  promoCtaText: z.string().optional(),
+  promoActive: z.boolean().optional(),
+  contactEmail: z.string().email().optional(),
+  contactWhatsapp1: z.string().optional(),
+  contactWhatsapp2: z.string().optional(),
+  contactAddress: z.string().optional(),
+  contactMapEmbedUrl: z.string().optional(),
+  footerDescription: z.string().optional(),
+  footerLocation: z.string().optional(),
+});
+
+export type UpdateSettingInput = z.infer<typeof updateSettingSchema>;

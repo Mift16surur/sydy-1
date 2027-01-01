@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+:root {
+  --navy-950: #060b18;
+  --navy-900: #0b1120;
+  --navy-800: #111a2e;
+  --navy-700: #1e293b;
+  --electric-500: #3b82f6;
+  --electric-600: #2563eb;
+  --electric-700: #1d4ed8;
+  --surface: #ffffff;
+  --surface-muted: #f8fafc;
+  --border-subtle: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--surface);
+  color: var(--text-primary);
+  font-family: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hero-grid {
+  background-image: linear-gradient(
+      to right,
+      rgba(148, 163, 184, 0.06) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(148, 163, 184, 0.06) 1px,
+      transparent 1px
+    );
+  background-size: 48px 48px;
+}

@@ -1,0 +1,12 @@
+name = "sydy-api"
+main = "src/index.ts"
+compatibility_date = "2025-04-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+CORS_ORIGIN = "http://localhost:3000"
+
+# Uncomment and configure Hyperdrive for Cloudflare Workers production deployment
+# [[hyperdrive]]
+# binding = "HYPERDRIVE"
+# id = "YOUR_HYPERDRIVE_CONFIG_ID"
